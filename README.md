@@ -484,9 +484,9 @@
 
   async function loadState(){
     try{
-      const res = await window.storage.get(STORAGE_KEY, false);
-      if(res && res.value){
-        state = JSON.parse(res.value);
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        state = JSON.parse(raw);
         // migrate: ensure structural fields exist
         if(state.calMonth === undefined) state.calMonth = new Date().getMonth();
         if(state.calYear === undefined) state.calYear = new Date().getFullYear();
@@ -502,9 +502,9 @@
 
   function saveState(){
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(async ()=>{
+    saveTimer = setTimeout(()=>{
       try{
-        await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }catch(e){ /* silent */ }
     }, 250);
   }
